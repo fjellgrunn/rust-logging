@@ -1,4 +1,10 @@
+[![Fjell Logging · Rust. Trace application operations.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-logging.jpg)](https://getfjell.com/logging.html?language=rust)
+
+[Field guide](https://getfjell.com/logging.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-logging) · [Connections](https://getfjell.com/architecture.html?language=rust#part-logging) · [Playbook](https://github.com/fjellgrunn/rust-logging/blob/d1687c7cae0b01e9143d5eb0c73eff31b743f9d8/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell logging for Rust
+
+> Trace an operation using its name and outcome. Exercise failure with synthetic records and check that private fields stay out of the output.
 
 **Source preview · Rust 1.89+ · Apache-2.0**
 
