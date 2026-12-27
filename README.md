@@ -1,14 +1,26 @@
-[![Fjell Logging · Rust. Trace application operations.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/rust-logging.jpg)](https://getfjell.com/logging.html?language=rust)
+# fjell-logging · Rust
 
-[Field guide](https://getfjell.com/logging.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-logging) · [Connections](https://getfjell.com/architecture.html?language=rust#part-logging) · [Playbook](https://github.com/fjellgrunn/rust-logging/blob/d1687c7cae0b01e9143d5eb0c73eff31b743f9d8/docs/playbooks.md) · [For agents](https://getfjell.com/agents.html)
+Records an operation and outcome using a fixed vocabulary. Keep IDs, paths and record contents out of the event.
 
-# Fjell logging for Rust
+[Source preview 0.1.0-alpha.1](https://github.com/fjellgrunn/rust-logging/tree/d1687c7cae0b01e9143d5eb0c73eff31b743f9d8) · [Tests](tests) · [Integration checks](docs/playbooks.md)
 
-> Trace an operation using its name and outcome. Exercise failure with synthetic records and check that private fields stay out of the output.
+## Record the outcome of a read
 
-**Source preview · Rust 1.89+ · Apache-2.0**
+Record the operation and its result, for example a successful lookup or a missing record. Check that the exported event omits the account ID, requested key and stored value. Decide in the host how a failed log sink affects an operation.
 
-Small, typed operation events for Fjell readers and stores.
+**Public API** · `Operation`, `Outcome`, `emit`
+
+## Install in an application
+
+Use Rust 1.89 or later with Git. Add this line under `[dependencies]` in `Cargo.toml`.
+
+```toml
+fjell-logging = { git = "https://github.com/fjellgrunn/rust-logging", rev = "d1687c7cae0b01e9143d5eb0c73eff31b743f9d8" }
+```
+
+[API reference](https://getfjell.com/logging.html?language=rust) · [Diagram](https://getfjell.com/diagrams.html?language=rust#flow-logging) · [Dependencies](https://getfjell.com/architecture.html?language=rust#part-logging)
+
+## Implementation details
 
 Emit just an operation and outcome. The vocabulary is closed so that a key, path,
 payload, token or backend exception cannot become a log field. The application chooses
@@ -31,7 +43,7 @@ fn main() {
 ## Component boundary
 
 - Cargo crate `fjell-logging` exposes `fjell_logging`. See the [implementation](src/lib.rs) and [contract tests](tests).
-- Related Fjell dependencies in this language — No Fjell prerequisites.
+- Related libraries · No Fjell prerequisites.
 - The [component guide](https://getfjell.com/logging.html) compares roles across languages. The [Rust integration repository](https://github.com/fjellgrunn/rust) assembles the components.
 - Use the checkout with Git available. Source dependencies, when present, use reviewed Git revisions. This preview has no package-registry release.
 
